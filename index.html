@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expediente Electrónico - BABEL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:#ff8c42;padding:20px}#status{position:fixed;top:10px;right:10px;background:#2d3561;color:#fff;padding:10px 20px;border-radius:25px;font-size:14px;z-index:9999;box-shadow:0 4px 15px rgba(0,0,0,0.3)}#status.saving{background:#ff8c42}#status.saved{background:#28a745}.container{max-width:1200px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 15px 40px rgba(0,0,0,0.3);overflow:hidden}.header{background:#2d3561;color:#fff;padding:40px;text-align:center;position:relative}.photo-upload{position:absolute;width:100px;height:120px;border:4px solid #fff;border-radius:10px;background:#f8f9fa;cursor:pointer;overflow:hidden;transition:all 0.3s}.photo-upload:hover{border-color:#ff8c42;transform:scale(1.05)}.photo-upload img{width:100%;height:100%;object-fit:cover}.photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:11px;color:#6c757d;text-align:center}#logo-box{top:20px;left:20px}#photo-box{top:20px;right:20px}.header h1{font-size:2em;margin-bottom:10px}.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;padding:20px;background:#f8f9fa}.info-card{background:#fff;padding:15px;border-radius:8px;border-left:4px solid #ff8c42;box-shadow:0 2px 8px rgba(0,0,0,0.1)}.info-card label{font-weight:bold;color:#2d3561;font-size:13px;display:block;margin-bottom:5px}.tabs{display:flex;background:#e9ecef;padding:10px 20px 0;overflow-x:auto;gap:5px}.tab{padding:12px 20px;cursor:pointer;border:none;background:transparent;font-size:15px;color:#6c757d;border-radius:10px 10px 0 0;white-space:nowrap;transition:all 0.3s}.tab:hover{background:rgba(255,140,66,0.2);color:#ff8c42}.tab.active{background:#fff;color:#2d3561;font-weight:bold;border-bottom:3px solid #ff8c42}.content{display:none;padding:30px}.content.active{display:block}.section-title{font-size:1.8em;color:#2d3561;margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid #ff8c42}table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.1);border-radius:8px;overflow:hidden}th{background:#ff8c42;color:#fff;padding:15px;text-align:left;font-size:14px}td{padding:12px 15px;border-bottom:1px solid #e9ecef}tr:hover{background:#fff3e0}.doc-upload{width:50px;height:50px;border:2px solid #ff8c42;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin:0 auto;overflow:hidden;transition:all 0.3s}.doc-upload:hover{background:#fff3e0;transform:scale(1.1)}.doc-upload img{width:100%;height:100%;object-fit:cover}.sig-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin:30px 0}.sig-box{background:#f8f9fa;padding:20px;border-radius:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.1)}.sig-box label{font-weight:bold;color:#2d3561;display:block;margin-bottom:15px;font-size:14px}.sig-area{width:100%;height:100px;border:2px dashed #ff8c42;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:all 0.3s}.sig-area:hover{background:#fff3e0}.sig-area img{max-width:100%;max-height:100%;object-fit:contain}.sig-name{margin-top:15px;padding-top:15px;border-top:2px solid #2d3561;font-size:13px;color:#2d3561}.eval-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:30px 0}.eval-card{background:linear-gradient(135deg,#ff8c42,#e67a32);color:#fff;padding:30px;border-radius:12px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.2)}.eval-card h3{font-size:3em;margin-bottom:10px}.val-green{background:#e8f5e9!important}.val-yellow{background:#fff9c4!important}.val-red{background:#ffebee!important}.val-green:hover{background:#c8e6c9!important}.val-yellow:hover{background:#fff59d!important}.val-red:hover{background:#ffcdd2!important}input[type="file"]{display:none}.btn-print{background:#ff8c42;color:#fff;padding:12px 30px;border:none;border-radius:25px;cursor:pointer;font-size:16px;margin:20px 0;box-shadow:0 4px 12px rgba(255,140,66,0.3);transition:all 0.3s}.btn-print:hover{background:#e67a32;transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,140,66,0.4)}.alert{background:#d1ecf1;border-left:4px solid:#0c5460;padding:15px;margin:20px;border-radius:5px;color:#0c5460}@media print{body{background:#fff;padding:0}.tabs,.btn-print,#status,.alert{display:none}.content{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body>
+<div id="status">☁️ Cargando...</div>
+
+<div class="container">
+<div class="alert">
+📋 <strong>Configuración necesaria:</strong> Para activar el guardado en la nube, sigue las instrucciones en la consola del navegador (F12).
+</div>
+
+<div class="header">
+<div class="photo-upload" id="logo-box" onclick="document.getElementById('logoInput').click()">
+<img id="logoImg" style="display:none">
+<div class="photo-placeholder" id="logoPh">🏢<br>Logo<br>Empresa</div>
+</div>
+<input type="file" id="logoInput" accept="image/*">
+
+<div class="photo-upload" id="photo-box" onclick="document.getElementById('photoInput').click()">
+<img id="photoImg" style="display:none">
+<div class="photo-placeholder" id="photoPh">📷<br>Foto del<br>Empleado</div>
+</div>
+<input type="file" id="photoInput" accept="image/*">
+
+<h1>📋 EXPEDIENTE ELECTRÓNICO</h1>
+<p>Sistema de Gestión de Capital Humano - BABEL</p>
+</div>
+
+<div class="info-grid">
+<div class="info-card"><label>NOMBRE:</label>Jorge Emiliano Zárate Gómez</div>
+<div class="info-card"><label>No. EMPLEADO:</label>EMP-2025-4321</div>
+<div class="info-card"><label>PUESTO:</label>Intern Tech / Consultor</div>
+<div class="info-card"><label>RFC:</label>MIRI020315H7Z</div>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="switchTab('trayectoria')">📁 Trayectoria</button>
+<button class="tab" onclick="switchTab('puesto')">💼 Análisis</button>
+<button class="tab" onclick="switchTab('evaluacion')">📊 Evaluación</button>
+<button class="tab" onclick="switchTab('valuacion')">💰 Valuación</button>
+<button class="tab" onclick="switchTab('cierre')">🔒 Cierre</button>
+</div>
+
+<div id="trayectoria" class="content active">
+<h2 class="section-title">📁 EXPEDIENTE DE TRAYECTORIA</h2>
+<button class="btn-print" onclick="window.print()">🖨️ Imprimir Expediente</button>
+<table>
+<thead>
+<tr><th>No.</th><th>Documento</th><th>Aplica</th><th>Fecha</th><th>Observaciones</th><th>Archivo</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Evaluación de desempeño</td><td style="color:#28a745;font-weight:bold">✓</td><td>7/Mayo/2025</td><td>Evaluado</td><td><div class="doc-upload" onclick="uploadDoc('doc1')"><img id="doc1Img" style="display:none"><span id="doc1Ph">📄</span></div></td></tr>
+<tr><td>2</td><td>Permisos</td><td style="color:#28a745;font-weight:bold">✓</td><td>24/Abril/2025</td><td>Hoja de permiso</td><td><div class="doc-upload" onclick="uploadDoc('doc2')"><img id="doc2Img" style="display:none"><span id="doc2Ph">📄</span></div></td></tr>
+<tr><td>21</td><td>Certificado de idiomas</td><td style="color:#28a745;font-weight:bold">✓</td><td>7/Mayo/2025</td><td>Entregado</td><td><div class="doc-upload" onclick="uploadDoc('doc3')"><img id="doc3Img" style="display:none"><span id="doc3Ph">📄</span></div></td></tr>
+<tr><td>25</td><td>Solicitud de Laboratorio</td><td style="color:#28a745;font-weight:bold">✓</td><td>24/Abril/2025</td><td>Entregado</td><td><div class="doc-upload" onclick="uploadDoc('doc4')"><img id="doc4Img" style="display:none"><span id="doc4Ph">📄</span></div></td></tr>
+<tr><td>26</td><td>Prueba de COVID</td><td style="color:#28a745;font-weight:bold">✓</td><td>24/Abril/2025</td><td>Hoja de resultado</td><td><div class="doc-upload" onclick="uploadDoc('doc5')"><img id="doc5Img" style="display:none"><span id="doc5Ph">📄</span></div></td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="puesto" class="content">
+<h2 class="section-title">💼 ANÁLISIS DEL PUESTO</h2>
+<table>
+<tr><th>Empresa</th><td>BABEL</td></tr>
+<tr><th>Clave del puesto</th><td>EXP-2025-0409204</td></tr>
+<tr><th>Nombre del puesto</th><td>Intern Tech</td></tr>
+<tr><th>Nivel</th><td>Becario</td></tr>
+<tr><th>Jornada</th><td>Lunes a Viernes 8:00-14:00</td></tr>
+<tr><th>Sueldo</th><td>$9,500</td></tr>
+</table>
+<h3 style="color:#ff8c42;margin:20px 0">OBJETIVO DEL PUESTO</h3>
+<p style="line-height:1.8">Apoyar en el desarrollo, implementación y mantenimiento de soluciones tecnológicas innovadoras que contribuyan a los procesos de transformación digital de los clientes de Babel.</p>
+</div>
+
+<div id="evaluacion" class="content">
+<h2 class="section-title">📊 EVALUACIÓN DE DESEMPEÑO</h2>
+<div class="eval-grid">
+<div class="eval-card"><h3>64</h3><p>Puntuación Total</p></div>
+<div class="eval-card"><h3>5</h3><p>Excelentes</p></div>
+<div class="eval-card"><h3>5</h3><p>Eficientes</p></div>
+</div>
+<h3 style="color:#ff8c42;margin:20px 0">FIRMAS DE EVALUACIÓN</h3>
+<div class="sig-section">
+<div class="sig-box">
+<label>FIRMA DEL EVALUADOR</label>
+<div class="sig-area" onclick="uploadSig('sig1')"><img id="sig1Img" style="display:none"><span id="sig1Ph">✍️ Click para firmar</span></div>
+<div class="sig-name">Pineda Mendoza Fernando</div>
+</div>
+<div class="sig-box">
+<label>FIRMA DEL EMPLEADO</label>
+<div class="sig-area" onclick="uploadSig('sig2')"><img id="sig2Img" style="display:none"><span id="sig2Ph">✍️ Click para firmar</span></div>
+<div class="sig-name">Jorge Emiliano Zárate Gómez</div>
+</div>
+</div>
+</div>
+
+<div id="valuacion" class="content">
+<h2 class="section-title">💰 VALUACIÓN DEL PUESTO</h2>
+<table>
+<thead><tr><th style="text-align:center">EVALUACIÓN</th><th style="text-align:center">PUNTUACIÓN</th><th style="text-align:center">SUGERENCIA</th></tr></thead>
+<tbody>
+<tr class="val-green"><td style="text-align:center;font-weight:bold">EXCELENTE</td><td style="text-align:center">35/65</td><td style="text-align:center">Mejorar el desempeño en las opciones no acertadas</td></tr>
+<tr class="val-yellow"><td style="text-align:center;font-weight:bold">REGULAR</td><td style="text-align:center">0/39</td><td style="text-align:center">Requiere capacitación</td></tr>
+<tr class="val-red"><td style="text-align:center;font-weight:bold">MALO</td><td style="text-align:center">0/13</td><td style="text-align:center">No apto para el trabajo</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="cierre" class="content">
+<h2 class="section-title">🔒 EXPEDIENTE DE CIERRE</h2>
+<table>
+<thead><tr><th>No.</th><th>Documento</th><th>Fecha</th><th>Observaciones</th><th>Archivo</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>Permiso definido</td><td>20/05/2025</td><td>Recibido</td><td><div class="doc-upload" onclick="uploadDoc('doc6')"><img id="doc6Img" style="display:none"><span id="doc6Ph">📄</span></div></td></tr>
+<tr><td>4</td><td>Carta de solicitud</td><td>28/05/2025</td><td>Recibido</td><td><div class="doc-upload" onclick="uploadDoc('doc7')"><img id="doc7Img" style="display:none"><span id="doc7Ph">📄</span></div></td></tr>
+<tr><td>5</td><td>Carta de respuesta</td><td>30/05/2025</td><td>Entregado</td><td><div class="doc-upload" onclick="uploadDoc('doc8')"><img id="doc8Img" style="display:none"><span id="doc8Ph">📄</span></div></td></tr>
+<tr><td>15</td><td>Devolución de resguardos</td><td>30/05/2025</td><td>Recibido</td><td><div class="doc-upload" onclick="uploadDoc('doc9')"><img id="doc9Img" style="display:none"><span id="doc9Ph">📄</span></div></td></tr>
+<tr><td>22</td><td>Hoja de no adeudo mutuo</td><td>30/05/2025</td><td>Recibido</td><td><div class="doc-upload" onclick="uploadDoc('doc10')"><img id="doc10Img" style="display:none"><span id="doc10Ph">📄</span></div></td></tr>
+<tr><td>23</td><td>Hoja de entrega de credencial</td><td>30/05/2025</td><td>Recibido</td><td><div class="doc-upload" onclick="uploadDoc('doc11')"><img id="doc11Img" style="display:none"><span id="doc11Ph">📄</span></div></td></tr>
+</tbody>
+</table>
+<h3 style="color:#ff8c42;margin:30px 0 20px">FIRMAS DE AUTORIZACIÓN</h3>
+<div class="sig-section">
+<div class="sig-box">
+<label>EVALUADOR</label>
+<div class="sig-area" onclick="uploadSig('sig3')"><img id="sig3Img" style="display:none"><span id="sig3Ph">✍️ Firmar</span></div>
+<div class="sig-name">Jhoana Michelle De Jesus Palma</div>
+</div>
+<div class="sig-box">
+<label>JEFE DIRECTO</label>
+<div class="sig-area" onclick="uploadSig('sig4')"><img id="sig4Img" style="display:none"><span id="sig4Ph">✍️ Firmar</span></div>
+<div class="sig-name">Gabriel Alejandro Fuentes Riveras</div>
+</div>
+<div class="sig-box">
+<label>AUTORIZA</label>
+<div class="sig-area" onclick="uploadSig('sig5')"><img id="sig5Img" style="display:none"><span id="sig5Ph">✍️ Firmar</span></div>
+<div class="sig-name">María Sofía Freije Novak</div>
+</div>
+</div>
+</div>
+</div>
+
+<input type="file" id="docInput" accept="image/*" style="display:none">
+<input type="file" id="sigInput" accept="image/*" style="display:none">
+
+<script>
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyc296GfgR51OA78p0oNemZQspFfR7EGE0JrrmLnx2NkBdt5OYyRNHAJs7qtl38UwayCA/exec';let currentKey='';function setStatus(msg,cls){const s=document.getElementById('status');s.textContent=msg;s.className=cls||'';setTimeout(()=>{s.textContent='☁️ Sincronizado';s.className=''},2000)}function switchTab(tab){document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(tab).classList.add('active');event.target.classList.add('active')}async function saveToSheet(key,data){setStatus('💾 Guardando en la nube...','saving');try{const res=await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'save',key:key,value:data})});setStatus('✓ Guardado','saved')}catch(e){console.error('Error:',e);setStatus('❌ Error al guardar')}}async function loadFromSheet(){if(!SHEET_URL||SHEET_URL==='TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI'){console.log('%c🔧 CONFIGURACIÓN REQUERIDA','font-size:20px;color:#ff8c42;font-weight:bold');console.log('%c\n📋 PASO 1: Crea una Google Sheet','font-size:16px;color:#2d3561;font-weight:bold');console.log('1. Ve a: https://sheets.google.com\n2. Crea una hoja nueva\n3. Nómbrala "Expediente BABEL"');console.log('%c\n📋 PASO 2: Agrega Google Apps Script','font-size:16px;color:#2d3561;font-weight:bold');console.log('1. En la hoja, ve a: Extensiones → Apps Script\n2. Borra todo el código\n3. Pega este código:\n');console.log('%cfunction doPost(e) {\n  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();\n  var data = JSON.parse(e.postData.contents);\n  \n  if (data.action === "save") {\n    var found = false;\n    var lastRow = sheet.getLastRow();\n    \n    for (var i = 1; i <= lastRow; i++) {\n      if (sheet.getRange(i, 1).getValue() === data.key) {\n        sheet.getRange(i, 2).setValue(data.value);\n        found = true;\n        break;\n      }\n    }\n    \n    if (!found) {\n      sheet.appendRow([data.key, data.value]);\n    }\n  } else if (data.action === "load") {\n    var lastRow = sheet.getLastRow();\n    var result = {};\n    \n    for (var i = 1; i <= lastRow; i++) {\n      var key = sheet.getRange(i, 1).getValue();\n      var value = sheet.getRange(i, 2).getValue();\n      if (key) result[key] = value;\n    }\n    \n    return ContentService.createTextOutput(JSON.stringify(result))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n  \n  return ContentService.createTextOutput("OK");\n}\n\nfunction doGet(e) {\n  return doPost(e);\n}','background:#f0f0f0;padding:10px;border-radius:5px;color:#333');console.log('%c\n📋 PASO 3: Implementa el script','font-size:16px;color:#2d3561;font-weight:bold');console.log('1. Click en "Implementar" → "Nueva implementación"\n2. Tipo: "Aplicación web"\n3. Quién tiene acceso: "Cualquier persona"\n4. Click en "Implementar"\n5. COPIA LA URL que te da');console.log('%c\n📋 PASO 4: Pega la URL en el código','font-size:16px;color:#2d3561;font-weight:bold');console.log('1. En el código HTML, busca: const SHEET_URL=\n2. Pega tu URL entre las comillas\n3. Guarda y recarga la página');console.log('%c\n✅ ¡Listo! Funcionará en todos los dispositivos','font-size:16px;color:#28a745;font-weight:bold');setStatus('⚠️ Configurar Google Sheets');return}try{const res=await fetch(SHEET_URL+'?action=load');const data=await res.json();Object.keys(data).forEach(k=>{const img=document.getElementById(k+'Img');const ph=document.getElementById(k+'Ph');if(img&&data[k]){img.src=data[k];img.style.display='block';if(ph)ph.style.display='none'}});setStatus('☁️ Sincronizado')}catch(e){console.error('Error cargando:',e);setStatus('⚠️ Error al cargar')}}function show(key,data){const img=document.getElementById(key+'Img');const ph=document.getElementById(key+'Ph');if(img){img.src=data;img.style.display='block';if(ph)ph.style.display='none'}}function uploadDoc(key){currentKey=key;document.getElementById('docInput').click()}function uploadSig(key){currentKey=key;document.getElementById('sigInput').click()}document.getElementById('logoInput').onchange=function(e){const f=e.target.files[0];if(f){const r=new FileReader();r.onload=async function(ev){show('logo',ev.target.result);await saveToSheet('logo',ev.target.result)};r.readAsDataURL(f)}};document.getElementById('photoInput').onchange=function(e){const f=e.target.files[0];if(f){const r=new FileReader();r.onload=async function(ev){show('photo',ev.target.result);await saveToSheet('photo',ev.target.result)};r.readAsDataURL(f)}};document.getElementById('docInput').onchange=function(e){const f=e.target.files[0];if(f){const r=new FileReader();r.onload=async function(ev){show(currentKey,ev.target.result);await saveToSheet(currentKey,ev.target.result)};r.readAsDataURL(f)}};document.getElementById('sigInput').onchange=function(e){const f=e.target.files[0];if(f){const r=new FileReader();r.onload=async function(ev){show(currentKey,ev.target.result);await saveToSheet(currentKey,ev.target.result)};r.readAsDataURL(f)}};loadFromSheet();
+</script>
+</body>
+</html>
